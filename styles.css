@@ -90,7 +90,7 @@ button { font: inherit; }
 .hero__hill { position: absolute; z-index: 0; left: 0; bottom: -1px; width: 100%; height: 260px; }
 
 /* ---------- MASCOTAS ---------- */
-.pets { background: var(--g900); padding: 2rem 0 7rem; }
+.pets { background: var(--g900); padding: 2rem 0 5rem; }
 .pets .display { margin-bottom: 2.6rem; }
 .pets__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 .pet { position: relative; text-decoration: none; height: 380px; border: 0; border-radius: var(--r); padding: 1.8rem; text-align: left; cursor: pointer; overflow: visible; display: flex; align-items: flex-end; transition: transform .3s; }
@@ -105,27 +105,28 @@ button { font: inherit; }
 .pet:hover .pet__ill { transform: rotate(-3deg) scale(1.04); }
 
 /* ---------- SERVICIOS (acordeón) ---------- */
-.services { background: var(--g900); padding: 1rem 0 6rem; }
+.services { background: var(--cream); padding: 2rem 0 6rem; }
 .services .display { margin-bottom: 2rem; }
 .acc { display: flex; flex-direction: column; }
-.acc__item { background: var(--g700); border-radius: var(--r); margin-top: -10px; box-shadow: 0 -6px 16px -10px rgba(0,0,0,.6); transition: background .3s; }
+.acc__item { background: var(--g700); border-radius: var(--r); margin-top: -10px; box-shadow: 0 -6px 16px -10px rgba(16,41,26,.55); transition: background .3s; }
 .acc__item:first-child { margin-top: 0; }
-.acc__item[open] { background: var(--cream); }
+.acc__item[open] { background: var(--g900); }
 .acc__item summary { list-style: none; display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 1rem; padding: 1.25rem 1.6rem; cursor: pointer; }
 .acc__item summary::-webkit-details-marker { display: none; }
 .acc__num { font-weight: 700; color: var(--gold-xl); font-size: 1.05rem; }
 .acc__title { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1; color: var(--gold-l); }
 .acc__btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--cream); transition: transform .3s, background .3s; }
 .acc__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.acc__item[open] .acc__num { color: var(--g700); }
-.acc__item[open] .acc__title { color: var(--g900); }
-.acc__item[open] .acc__btn { background: var(--g900); transform: rotate(45deg); }
+.acc__item[open] .acc__num { color: var(--gold-xl); }
+.acc__item[open] .acc__title { color: var(--gold-l); }
+.acc__item[open] .acc__btn { background: var(--g700); transform: rotate(45deg); }
 .acc__body { display: grid; grid-template-columns: 70px 1fr auto; gap: 1rem; padding: 0 1.6rem 1.8rem; }
-.acc__body p { grid-column: 2; max-width: 620px; color: var(--muted); font-size: .98rem; }
-.acc__body a { grid-column: 3; align-self: end; background: var(--g900); color: var(--cream); }
+.acc__body p { grid-column: 2; max-width: 620px; color: rgba(250, 246, 236, .82); font-size: .98rem; }
+.acc__body a { grid-column: 3; align-self: end; background: var(--gold-l); color: var(--g900); }
 
 /* ---------- Bordes de nube ---------- */
 .cloud-edge { position: relative; background: var(--g900); line-height: 0; margin-top: -1px; }
+.cloud-edge--to-green { background: var(--cream); }
 .cloud-edge svg { width: 100%; height: 160px; }
 
 /* ---------- HORARIO ---------- */
