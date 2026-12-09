@@ -119,7 +119,7 @@ button { font: inherit; }
 .acc__item { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); transition: background .25s, border-color .25s; }
 .acc__item:hover { border-color: rgba(44, 94, 55, .4); }
 .acc__item[open] { background: var(--green); border-color: var(--green); }
-.acc__item summary { list-style: none; display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 1rem; padding: 1.1rem 1.6rem; cursor: pointer; border-radius: var(--r-md); }
+.acc__item summary { list-style: none; display: grid; grid-template-columns: 36px 1fr 44px; align-items: center; gap: 1rem; padding: 1.1rem 1.6rem; cursor: pointer; border-radius: var(--r-md); }
 .acc__item summary::-webkit-details-marker { display: none; }
 .acc__num { font-weight: 700; color: var(--gold-d); font-size: 1rem; }
 .acc__title { font-family: var(--poppins); font-weight: 500; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--green); }
@@ -128,7 +128,7 @@ button { font: inherit; }
 .acc__item[open] .acc__num { color: var(--gold); }
 .acc__item[open] .acc__title { color: var(--white); }
 .acc__item[open] .acc__btn { background: rgba(255, 255, 255, .15); color: var(--white); transform: rotate(45deg); }
-.acc__body { display: grid; grid-template-columns: 70px 1fr auto; gap: 1rem; padding: 0 1.6rem 1.8rem; }
+.acc__body { display: grid; grid-template-columns: 36px 1fr auto; gap: 1rem; padding: 0 1.6rem 1.8rem; }
 .acc__body p { grid-column: 2; max-width: 620px; color: rgba(255, 255, 255, .9); font-size: .98rem; }
 .acc__body a { grid-column: 3; align-self: end; background: var(--gold); color: var(--ink); }
 .acc__body a:hover { background: #b38f3d; }
