@@ -201,7 +201,6 @@ button { font: inherit; }
 }
 @media (max-width: 900px) {
   .menu-btn { display: block; }
-  .header__cta { display: none; }
   .header { background: rgba(255, 255, 255, .94); box-shadow: 0 1px 0 var(--line); }
   .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--white); padding: .5rem 20px 1.2rem; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .35s; box-shadow: 0 10px 20px -16px rgba(31, 51, 38, .4); }
   .nav.is-open { clip-path: inset(0); visibility: visible; }
