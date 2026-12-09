@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var WHATSAPP = "573203342468";
+  var WHATSAPP = "573027489956";
 
   // ---------- Servicios (edita aquí nombres y descripciones) ----------
   var SERVICIOS = [
