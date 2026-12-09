@@ -108,8 +108,9 @@ button { font: inherit; }
 .pet__ill { position: absolute; z-index: 1; right: -6px; bottom: -34px; width: 66%; transition: transform .35s; }
 .pet:hover .pet__ill { transform: rotate(-3deg); }
 .pet__photo { width: 56%; max-width: 240px; height: auto; right: -8px; bottom: -14px; filter: drop-shadow(0 8px 10px rgba(16, 41, 26, .3)); }
-.pet__photo--cat { width: 54%; max-width: 235px; right: 0; bottom: -18px; filter: drop-shadow(0 8px 12px rgba(16, 41, 26, .22)); }
+.pet__photo--cat { width: 54%; max-width: 235px; right: -16px; bottom: -18px; filter: drop-shadow(0 8px 12px rgba(16, 41, 26, .22)); }
 .pet__photo--bunny { width: 54%; max-width: 235px; right: -2px; bottom: -14px; }
+.pet__photo--dog { width: 61%; max-width: 262px; right: -18px; }
 
 /* ---------- SERVICIOS (acordeón) ---------- */
 .services { background: var(--cream); padding: 2rem 0 6rem; }
@@ -214,6 +215,7 @@ button { font: inherit; }
   .pets__grid { grid-template-columns: 1fr; gap: 3rem; }
   .pet { height: auto; min-height: 220px; }
   .pet__ill { width: 46%; max-width: 230px; }
+  .pet__photo--dog { width: 51%; max-width: 255px; }
   .acc__item summary { grid-template-columns: 1fr 40px; padding: 1rem 1.2rem; }
   .acc__body { grid-template-columns: 1fr; padding: 0 1.2rem 1.4rem; }
   .acc__body p, .acc__body a { grid-column: 1; }
