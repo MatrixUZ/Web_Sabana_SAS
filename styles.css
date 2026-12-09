@@ -109,6 +109,7 @@ button { font: inherit; }
 .pet__ill { position: absolute; z-index: 1; right: -6px; bottom: -34px; width: 66%; transition: transform .35s; }
 .pet:hover .pet__ill { transform: rotate(-3deg); }
 .pet__photo { width: 56%; max-width: 240px; height: auto; right: -8px; bottom: -14px; filter: drop-shadow(0 8px 10px rgba(16, 41, 26, .3)); }
+.pet__photo--cat { width: 54%; max-width: 235px; right: 0; bottom: -18px; filter: drop-shadow(0 8px 12px rgba(16, 41, 26, .22)); }
 
 /* ---------- SERVICIOS (acordeón) ---------- */
 .services { background: var(--cream); padding: 2rem 0 6rem; }
