@@ -15,7 +15,8 @@
   --muted: #52635a;    /* Texto secundario */
   --line: rgba(44, 94, 55, .16);
   --display: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --poppins: "Poppins", "Manrope", system-ui, sans-serif;
+  --hero: "Changa One", "Impact", sans-serif;
+  --changa: "Changa", "Manrope", system-ui, sans-serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r-lg: 26px;
   --r-md: 18px;
@@ -67,7 +68,7 @@ button { font: inherit; }
 /* ---------- HERO ---------- */
 .hero { position: relative; background: var(--sage); overflow: hidden; padding-top: 84px; }
 .hero__stage { position: relative; z-index: 1; min-height: 760px; }
-.hero__title { font-family: var(--poppins); font-weight: 800; text-transform: uppercase; line-height: .92; letter-spacing: -.035em; color: var(--green); position: relative; z-index: 1; }
+.hero__title { font-family: var(--hero); font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; color: var(--green); position: relative; z-index: 1; }
 .hero__title span { display: block; }
 .hero__l1, .hero__l2 { font-size: clamp(3rem, 7.4vw, 6.4rem); }
 .hero__l1 { padding-top: 2rem; }
@@ -118,7 +119,7 @@ button { font: inherit; }
 .acc__item summary { list-style: none; display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 1rem; padding: 1.1rem 1.6rem; cursor: pointer; border-radius: var(--r-md); }
 .acc__item summary::-webkit-details-marker { display: none; }
 .acc__num { font-weight: 700; color: var(--gold-d); font-size: 1rem; }
-.acc__title { font-family: var(--poppins); font-weight: 500; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--green); }
+.acc__title { font-family: var(--changa); font-weight: 500; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--green); }
 .acc__btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sage); color: var(--green); transition: transform .3s, background .3s; }
 .acc__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .acc__item[open] .acc__num { color: var(--gold); }
