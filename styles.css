@@ -96,7 +96,7 @@ button { font: inherit; }
 .pets { background: var(--leaf); padding: 2rem 0 5rem; }
 .pets .display { margin-bottom: 2.6rem; }
 .pets__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-.pet { position: relative; text-decoration: none; height: 380px; border-radius: var(--r-lg); padding: 1.8rem; text-align: left; overflow: visible; display: flex; align-items: flex-end; }
+.pet { position: relative; text-decoration: none; height: 290px; border-radius: var(--r-lg); padding: 1.8rem; text-align: left; overflow: visible; display: flex; align-items: flex-end; }
 .pet--green { background: var(--green); color: var(--white); }
 .pet--cream { background: var(--white); color: var(--green); }
 .pet--gold { background: var(--gold); color: var(--ink); }
@@ -220,7 +220,7 @@ button { font: inherit; }
   .hero__hill { height: 160px; }
 
   .pets__grid { grid-template-columns: 1fr; gap: 3rem; }
-  .pet { height: 260px; }
+  .pet { height: auto; min-height: 220px; }
   .pet__ill { width: 46%; max-width: 230px; }
   .acc__item summary { grid-template-columns: 1fr 40px; padding: 1rem 1.2rem; }
   .acc__body { grid-template-columns: 1fr; padding: 0 1.2rem 1.4rem; }
