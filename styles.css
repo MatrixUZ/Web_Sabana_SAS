@@ -15,7 +15,7 @@
   --muted: #52635a;    /* Texto secundario */
   --line: rgba(44, 94, 55, .16);
   --display: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --hero: "Chewy", "Comic Sans MS", system-ui, sans-serif;
+  --hero: "Modak", "Arial Rounded MT Bold", system-ui, sans-serif;
   --changa: "Changa", "Manrope", system-ui, sans-serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r-lg: 26px;
@@ -68,13 +68,13 @@ button { font: inherit; }
 /* ---------- HERO ---------- */
 .hero { position: relative; background: var(--sage); overflow: hidden; padding-top: 84px; }
 .hero__stage { position: relative; z-index: 1; min-height: 760px; }
-.hero__title { font-family: var(--hero); font-weight: 400; text-transform: uppercase; line-height: .92; letter-spacing: .01em; color: var(--green); position: relative; z-index: 1; }
+.hero__title { font-family: var(--hero); font-weight: 400; text-transform: uppercase; line-height: .82; letter-spacing: .01em; color: var(--green); position: relative; z-index: 1; }
 .hero__title span { display: block; }
-.hero__l1, .hero__l2 { font-size: clamp(3rem, 7.4vw, 6.4rem); }
+.hero__l1, .hero__l2 { font-size: clamp(2.8rem, 6.8vw, 5.9rem); }
 .hero__l1 { padding-top: 2rem; }
-.hero__l3, .hero__l4 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); text-align: right; position: absolute; right: 0; }
+.hero__l3, .hero__l4 { font-size: clamp(2.4rem, 5vw, 4.4rem); text-align: right; position: absolute; right: 0; }
 .hero__l3 { top: 375px; }
-.hero__l4 { top: calc(375px + .92em); }
+.hero__l4 { top: calc(375px + .82em); }
 
 .hero__art { position: absolute; z-index: 2; left: 33%; top: 70px; width: 460px; height: 640px; pointer-events: none; }
 .hero__dog { position: absolute; width: 380px; left: 0; top: 70px; }
