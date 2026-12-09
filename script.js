@@ -46,14 +46,6 @@
     }, true);
   }
 
-  // Lista de servicios en el formulario
-  var sel = document.getElementById("servicioSelect");
-  if (sel) {
-    SERVICIOS.forEach(function (s) {
-      var o = document.createElement("option"); o.value = s[0]; o.textContent = s[0]; sel.appendChild(o);
-    });
-  }
-
   // ---------- Menú móvil ----------
   var menuBtn = document.getElementById("menuBtn");
   var nav = document.getElementById("nav");
@@ -86,9 +78,6 @@
   ];
   // [abre, cierra] en minutos desde medianoche; 0 = domingo
   var HORARIO = { 0: [450, 840], 1: [450, 1080], 2: [450, 1080], 3: [450, 1080], 4: [450, 1080], 5: [450, 1080], 6: [450, 1020], festivo: [450, 720] };
-  var DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-  var DIAS_LARGOS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
   function hoyColombia() {
     var o = {};
@@ -127,94 +116,6 @@
   document.querySelectorAll(".hcard").forEach(function (c) {
     if (c.getAttribute("data-days").split(",").indexOf(clave) !== -1) c.classList.add("is-today");
   });
-
-  // ---------- Formulario de cita ----------
-  var datesEl = document.getElementById("dates");
-  var timesEl = document.getElementById("times");
-  var form = document.getElementById("form");
-  var errorEl = document.getElementById("formError");
-  var dias = [], diaSel = null, horaSel = null;
-
-  function slots(info, esHoy) {
-    var out = [];
-    for (var m = info.rango[0]; m <= info.rango[1] - 30; m += 30) {
-      out.push({ min: m, off: esHoy && m <= now.min + 30 });
-    }
-    return out;
-  }
-
-  if (datesEl && timesEl) {
-    for (var i = 0; dias.length < 7 && i < 10; i++) {
-      var info = infoDia(now.y, now.m, now.d + i);
-      var lista = slots(info, i === 0);
-      if (i === 0 && !lista.some(function (s) { return !s.off; })) continue; // hoy ya no hay horas
-      info.esHoy = i === 0; info.slots = lista; dias.push(info);
-    }
-
-    function pintarHoras() {
-      horaSel = null;
-      timesEl.innerHTML = "";
-      diaSel.slots.forEach(function (s) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "chip"; b.textContent = fmt(s.min).replace(":00 m.", ":00 m."); b.disabled = s.off;
-        b.addEventListener("click", function () {
-          timesEl.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
-          b.classList.add("is-on"); horaSel = s.min;
-        });
-        timesEl.appendChild(b);
-      });
-    }
-
-    dias.forEach(function (info, idx) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "chip" + (idx === 0 ? " is-on" : "");
-      b.innerHTML = (info.esHoy ? "Hoy" : DIAS[info.wd]) + " " + info.d + "<small>" + MESES[info.m] + (info.fest ? " · festivo" : "") + "</small>";
-      b.addEventListener("click", function () {
-        datesEl.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
-        b.classList.add("is-on"); diaSel = info; pintarHoras();
-      });
-      datesEl.appendChild(b);
-    });
-    diaSel = dias[0];
-    pintarHoras();
-  }
-
-  // Tarjetas de mascota → preseleccionan la especie y bajan al formulario
-  document.querySelectorAll(".pet").forEach(function (p) {
-    p.addEventListener("click", function () {
-      var v = p.getAttribute("data-pet");
-      var r = document.querySelector('input[name="especie"][value="' + v + '"]');
-      if (r) r.checked = true;
-      document.getElementById("cita").scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = form.elements;
-      var nombre = f.nombre.value.trim();
-      var tel = f.telefono.value.trim();
-      var esp = form.querySelector('input[name="especie"]:checked');
-      var falta = [];
-      if (!nombre) falta.push("tu nombre");
-      if (tel.replace(/\D/g, "").length < 7) falta.push("un teléfono válido");
-      if (horaSel === null) falta.push("la hora");
-      if (!esp) falta.push("el tipo de mascota");
-      if (falta.length) { errorEl.textContent = "Por favor indica " + falta.join(", ") + "."; return; }
-      errorEl.textContent = "";
-
-      var fecha = DIAS_LARGOS[diaSel.wd] + " " + diaSel.d + " de " + MESES[diaSel.m] + (diaSel.fest ? " (festivo)" : "");
-      var msg = "Hola, quiero agendar una cita en el Centro Veterinario La Sabana.\n\n" +
-        "• Nombre: " + nombre + "\n" +
-        "• Teléfono: " + tel + "\n" +
-        "• Mascota: " + esp.value + (f.mascotaNombre.value.trim() ? " (" + f.mascotaNombre.value.trim() + ")" : "") + "\n" +
-        (f.servicio.value ? "• Servicio: " + f.servicio.value + "\n" : "") +
-        "• Fecha: " + fecha + "\n" +
-        "• Hora: " + fmt(horaSel);
-      window.open(waLink(msg), "_blank", "noopener");
-    });
-  }
 
   // ---------- Año del pie de página ----------
   var y = document.getElementById("year");
