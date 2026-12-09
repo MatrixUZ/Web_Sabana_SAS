@@ -108,6 +108,7 @@ button { font: inherit; }
 .pet--cream .pet__txt span { color: var(--muted); }
 .pet__ill { position: absolute; z-index: 1; right: -6px; bottom: -34px; width: 66%; transition: transform .35s; }
 .pet:hover .pet__ill { transform: rotate(-3deg); }
+.pet__photo { width: 56%; max-width: 240px; height: auto; right: -8px; bottom: -14px; filter: drop-shadow(0 8px 10px rgba(16, 41, 26, .3)); }
 
 /* ---------- SERVICIOS (acordeón) ---------- */
 .services { background: var(--cream); padding: 2rem 0 6rem; }
