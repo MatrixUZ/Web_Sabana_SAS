@@ -15,7 +15,7 @@
   --muted: #52635a;    /* Texto secundario */
   --line: rgba(44, 94, 55, .16);
   --display: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --hero: "Changa One", "Impact", sans-serif;
+  --hero: "Chewy", "Comic Sans MS", system-ui, sans-serif;
   --changa: "Changa", "Manrope", system-ui, sans-serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r-lg: 26px;
@@ -68,7 +68,7 @@ button { font: inherit; }
 /* ---------- HERO ---------- */
 .hero { position: relative; background: var(--sage); overflow: hidden; padding-top: 84px; }
 .hero__stage { position: relative; z-index: 1; min-height: 760px; }
-.hero__title { font-family: var(--hero); font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; color: var(--green); position: relative; z-index: 1; }
+.hero__title { font-family: var(--hero); font-weight: 400; text-transform: uppercase; line-height: .92; letter-spacing: .01em; color: var(--green); position: relative; z-index: 1; }
 .hero__title span { display: block; }
 .hero__l1, .hero__l2 { font-size: clamp(3rem, 7.4vw, 6.4rem); }
 .hero__l1 { padding-top: 2rem; }
