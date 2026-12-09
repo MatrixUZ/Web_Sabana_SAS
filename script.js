@@ -108,9 +108,9 @@
     var abierto = now.min >= hoy.rango[0] && now.min < hoy.rango[1];
     var txt = estado.querySelector(".status__text");
     estado.classList.add(abierto ? "is-open" : "is-closed");
-    if (abierto) txt.textContent = "Abierto ahora · hasta las " + fmt(hoy.rango[1]);
-    else if (now.min < hoy.rango[0]) txt.textContent = "Cerrado · abrimos hoy a las " + fmt(hoy.rango[0]);
-    else txt.textContent = "Cerrado · abrimos mañana a las 7:30 a.m.";
+    if (abierto) txt.textContent = "Abierto ahora, hasta las " + fmt(hoy.rango[1]);
+    else if (now.min < hoy.rango[0]) txt.textContent = "Cerrado. Abrimos hoy a las " + fmt(hoy.rango[0]);
+    else txt.textContent = "Cerrado. Abrimos mañana a las 7:30 a.m.";
   }
   var clave = hoy.fest ? "festivo" : String(hoy.wd);
   document.querySelectorAll(".hcard").forEach(function (c) {
