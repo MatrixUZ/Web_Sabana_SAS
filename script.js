@@ -14,7 +14,7 @@
     ["Hospitalización", "Cuidado y vigilancia durante la recuperación: medicación, líquidos y seguimiento del equipo veterinario hasta que tu mascota vuelva a casa."],
     ["Dermatología", "Tratamiento de alergias, hongos, sarna, caída de pelo y otros problemas de piel y oídos que afectan el bienestar de tu mascota."],
     ["Profilaxis", "Limpieza dental profesional para retirar sarro, prevenir infecciones de encías y acabar con el mal aliento. La salud oral también es salud general."],
-    ["Peluquería profesional", "Baño, corte de raza o higiénico, limpieza de oídos, corte de uñas y glándulas, con productos de calidad y mucha paciencia."],
+    ["Peluquería profesional", "Baño, corte de raza o higiénico, limpieza de oídos y corte de uñas, con productos de calidad y mucha paciencia."],
     ["Medicamentos", "Farmacia veterinaria con los tratamientos que formula tu médico, para que salgas de la consulta con todo lo que necesitas."],
     ["Pet shop", "Accesorios, juguetes, camas, collares, arneses, arena y todo lo que tu mascota necesita en su día a día."],
     ["Alimentos concentrados", "Las mejores marcas de concentrado para perros y gatos en cada etapa de su vida, incluidas dietas especiales y medicadas."]
