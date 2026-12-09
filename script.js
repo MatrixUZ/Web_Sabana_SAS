@@ -4,68 +4,55 @@
 
   var WHATSAPP = "573203342468";
 
-  // ---------- Servicios (edita aquí textos y categorías) ----------
-  // cat: salud | especialidad | bienestar
-  var ICONOS = {
-    consulta: '<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>',
-    vacuna: '<path d="m18 2 4 4M17 7l3-3M19 9 9 19l-4 1 1-4L16 6l3 3ZM11 11l2 2M8 14l2 2"/>',
-    cirugia: '<path d="M4 20 15 9M14 4l6 6-3 3-6-6 3-3ZM4 20h5"/>',
-    laboratorio: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',
-    peluqueria: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/>',
-    medicamentos: '<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m9 9 6 6"/>',
-    petshop: '<path d="M3 9h18l-1.5 11h-15L3 9Zm4 0V7a5 5 0 0 1 10 0v2"/>',
-    hospital: '<path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M12 7v5M9.5 9.5h5"/>',
-    profilaxis: '<path d="M12 5.5C10.5 4 8.5 3 6.5 3.5 3.5 4.3 3 8 4 11c.8 2.5 1.2 5 1.6 7.5.3 1.6 2.4 1.8 2.9.2L10 14h4l1.5 4.7c.5 1.6 2.6 1.4 2.9-.2.4-2.5.8-5 1.6-7.5 1-3 .5-6.7-2.5-7.5-2-.5-4 .5-5.5 2Z"/>',
-    ecografia: '<path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 12c1-3 2-4 4-4s3 1 4 4"/>',
-    dermatologia: '<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/><path d="M10 14a2 2 0 0 0 2 2"/>',
-    alimento: '<path d="M6 4h12l-1 4H7L6 4ZM7 8l1 12h8l1-12"/><circle cx="12" cy="14" r="2"/>'
-  };
-
+  // ---------- Servicios (edita aquí nombres y descripciones) ----------
   var SERVICIOS = [
-    { cat: "salud", ico: "consulta", t: "Consulta general", d: "Valoración completa, diagnóstico y tratamiento para perros y gatos." },
-    { cat: "salud", ico: "vacuna", t: "Vacunación", d: "Planes de vacunación y desparasitación según la edad y el estilo de vida." },
-    { cat: "especialidad", ico: "cirugia", t: "Cirugía", d: "Procedimientos quirúrgicos con protocolos de anestesia y monitoreo seguros." },
-    { cat: "especialidad", ico: "laboratorio", t: "Laboratorio especializado", d: "Exámenes de sangre, orina y más, con resultados rápidos y confiables." },
-    { cat: "especialidad", ico: "ecografia", t: "Ecografías", d: "Diagnóstico por imagen no invasivo para decisiones médicas precisas." },
-    { cat: "especialidad", ico: "hospital", t: "Hospitalización", d: "Cuidado y vigilancia continua durante la recuperación de tu mascota." },
-    { cat: "salud", ico: "dermatologia", t: "Dermatología", d: "Tratamiento de alergias, hongos, caída de pelo y problemas de piel." },
-    { cat: "salud", ico: "profilaxis", t: "Profilaxis", d: "Limpieza dental profesional para prevenir infecciones y mal aliento." },
-    { cat: "bienestar", ico: "peluqueria", t: "Peluquería profesional", d: "Baño, corte, limpieza de oídos y uñas con productos de calidad." },
-    { cat: "bienestar", ico: "medicamentos", t: "Medicamentos", d: "Farmacia veterinaria con los tratamientos que formula tu médico." },
-    { cat: "bienestar", ico: "petshop", t: "Pet shop", d: "Accesorios, juguetes, camas, collares y todo para su día a día." },
-    { cat: "bienestar", ico: "alimento", t: "Alimentos concentrados", d: "Las mejores marcas de concentrado para cada etapa y necesidad." }
+    ["Consulta general", "Valoración completa de tu mascota: revisión física, diagnóstico y plan de tratamiento. Es el primer paso para mantenerla sana o descubrir a tiempo cualquier problema."],
+    ["Vacunación", "Planes de vacunación y desparasitación según la especie, la edad y el estilo de vida de tu mascota, con carné al día para viajes y guarderías."],
+    ["Cirugía", "Procedimientos quirúrgicos generales y esterilizaciones con protocolos de anestesia, monitoreo y recuperación pensados para su seguridad."],
+    ["Laboratorio especializado", "Hemogramas, química sanguínea, parcial de orina, coprológicos y más, procesados en el centro para obtener resultados rápidos y confiables."],
+    ["Ecografías", "Diagnóstico por imagen no invasivo para evaluar órganos abdominales, controlar gestaciones y apoyar decisiones médicas precisas."],
+    ["Hospitalización", "Cuidado y vigilancia durante la recuperación: medicación, líquidos y seguimiento del equipo veterinario hasta que tu mascota vuelva a casa."],
+    ["Dermatología", "Tratamiento de alergias, hongos, sarna, caída de pelo y otros problemas de piel y oídos que afectan el bienestar de tu mascota."],
+    ["Profilaxis", "Limpieza dental profesional para retirar sarro, prevenir infecciones de encías y acabar con el mal aliento. La salud oral también es salud general."],
+    ["Peluquería profesional", "Baño, corte de raza o higiénico, limpieza de oídos, corte de uñas y glándulas, con productos de calidad y mucha paciencia."],
+    ["Medicamentos", "Farmacia veterinaria con los tratamientos que formula tu médico, para que salgas de la consulta con todo lo que necesitas."],
+    ["Pet shop", "Accesorios, juguetes, camas, collares, arneses, arena y todo lo que tu mascota necesita en su día a día."],
+    ["Alimentos concentrados", "Las mejores marcas de concentrado para perros y gatos en cada etapa de su vida, incluidas dietas especiales y medicadas."]
   ];
 
-  var cards = document.getElementById("cards");
-  if (cards) {
-    cards.innerHTML = SERVICIOS.map(function (s) {
-      var msg = encodeURIComponent("Hola, quiero información sobre el servicio de " + s.t.toLowerCase() + ".");
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function waLink(text) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
+
+  // Acordeón
+  var acc = document.getElementById("acc");
+  if (acc) {
+    acc.innerHTML = SERVICIOS.map(function (s, i) {
       return (
-        '<a class="card reveal" data-cat="' + s.cat + '" href="https://wa.me/' + WHATSAPP + "?text=" + msg + '" target="_blank" rel="noopener">' +
-          '<span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[s.ico] + "</svg></span>" +
-          "<h3>" + s.t + "</h3>" +
-          "<p>" + s.d + "</p>" +
-          '<span class="card__link">Consultar</span>' +
-        "</a>"
+        '<details class="acc__item reveal" name="servicios"' + (i === 0 ? " open" : "") + ">" +
+          "<summary>" +
+            '<span class="acc__num">' + pad(i + 1) + "</span>" +
+            '<span class="acc__title">' + s[0] + "</span>" +
+            '<span class="acc__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>' +
+          "</summary>" +
+          '<div class="acc__body"><p>' + s[1] + '</p>' +
+          '<a class="pill" href="' + waLink("Hola, quiero información sobre el servicio de " + s[0].toLowerCase() + ".") + '" target="_blank" rel="noopener">Consultar</a></div>' +
+        "</details>"
       );
     }).join("");
+    // Solo un elemento abierto a la vez (para navegadores sin soporte de "name")
+    acc.addEventListener("toggle", function (e) {
+      if (!e.target.open) return;
+      acc.querySelectorAll("details[open]").forEach(function (d) { if (d !== e.target) d.open = false; });
+    }, true);
   }
 
-  // ---------- Filtros de servicios ----------
-  var tabs = document.querySelectorAll(".tab");
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      var f = tab.getAttribute("data-filter");
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.classList.toggle("is-active", on);
-        t.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      document.querySelectorAll(".card").forEach(function (c) {
-        c.classList.toggle("is-hidden", f !== "todos" && c.getAttribute("data-cat") !== f);
-      });
+  // Lista de servicios en el formulario
+  var sel = document.getElementById("servicioSelect");
+  if (sel) {
+    SERVICIOS.forEach(function (s) {
+      var o = document.createElement("option"); o.value = s[0]; o.textContent = s[0]; sel.appendChild(o);
     });
-  });
+  }
 
   // ---------- Menú móvil ----------
   var menuBtn = document.getElementById("menuBtn");
@@ -77,21 +64,18 @@
       menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     });
     nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        nav.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", function () { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); });
     });
   }
 
-  // ---------- Sombra del encabezado al hacer scroll ----------
+  // ---------- Encabezado con fondo al hacer scroll ----------
   var header = document.getElementById("header");
-  function onScroll() { if (header) header.classList.toggle("is-scrolled", window.scrollY > 10); }
+  function onScroll() { if (header) header.classList.toggle("is-scrolled", window.scrollY > 20); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ---------- Abierto / cerrado (hora de Colombia) ----------
-  // Festivos de Colombia 2026 y 2027 (AAAA-MM-DD). Actualiza la lista cada año.
+  // ---------- Horario (hora de Colombia) ----------
+  // Festivos de Colombia 2026 y 2027. Agrega los de cada año nuevo.
   var FESTIVOS = [
     "2026-01-01","2026-01-12","2026-03-23","2026-04-02","2026-04-03","2026-05-01","2026-05-18","2026-06-08",
     "2026-06-15","2026-06-29","2026-07-20","2026-08-07","2026-08-17","2026-10-12","2026-11-02","2026-11-16",
@@ -100,49 +84,137 @@
     "2027-06-07","2027-07-05","2027-07-20","2027-08-07","2027-08-16","2027-10-18","2027-11-01","2027-11-15",
     "2027-12-08","2027-12-25"
   ];
-  // [abre, cierra] en minutos desde medianoche; índice 0 = domingo
+  // [abre, cierra] en minutos desde medianoche; 0 = domingo
   var HORARIO = { 0: [450, 840], 1: [450, 1080], 2: [450, 1080], 3: [450, 1080], 4: [450, 1080], 5: [450, 1080], 6: [450, 1020], festivo: [450, 720] };
+  var DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  var DIAS_LARGOS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-  function ahoraColombia() {
-    var parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Bogota", year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short"
-    }).formatToParts(new Date());
+  function hoyColombia() {
     var o = {};
-    parts.forEach(function (p) { o[p.type] = p.value; });
-    var dias = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-    return { fecha: o.year + "-" + o.month + "-" + o.day, dia: dias[o.weekday], min: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
+    new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, min: +o.hour * 60 + +o.minute };
   }
-
+  function infoDia(y, m, d) {
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    var iso = dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate());
+    var wd = dt.getUTCDay();
+    var fest = FESTIVOS.indexOf(iso) !== -1;
+    return { iso: iso, wd: wd, fest: fest, rango: fest ? HORARIO.festivo : HORARIO[wd], d: dt.getUTCDate(), m: dt.getUTCMonth() };
+  }
   function fmt(min) {
-    var h = Math.floor(min / 60), m = min % 60;
-    if (h === 12 && m === 0) return "12 m.";
-    var suf = h < 12 ? "a.m." : "p.m.";
-    var h12 = h % 12 === 0 ? 12 : h % 12;
-    return h12 + (m ? ":" + String(m).padStart(2, "0") : "") + " " + suf;
+    var h = Math.floor(min / 60), mm = min % 60;
+    if (h === 12 && mm === 0) return "12:00 m.";
+    return (h % 12 || 12) + ":" + pad(mm) + (h < 12 ? " a.m." : " p.m.");
   }
 
-  try {
-    var now = ahoraColombia();
-    var esFestivo = FESTIVOS.indexOf(now.fecha) !== -1;
-    var rango = esFestivo ? HORARIO.festivo : HORARIO[now.dia];
-    var abierto = now.min >= rango[0] && now.min < rango[1];
+  var now;
+  try { now = hoyColombia(); } catch (e) { var t = new Date(); now = { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate(), min: t.getHours() * 60 + t.getMinutes() }; }
+  var hoy = infoDia(now.y, now.m, now.d);
 
-    var estado = document.getElementById("estado");
-    if (estado) {
-      var txt = estado.querySelector(".status__text");
-      estado.classList.add(abierto ? "is-open" : "is-closed");
-      if (abierto) txt.textContent = "Abierto ahora · hasta las " + fmt(rango[1]);
-      else if (now.min < rango[0]) txt.textContent = "Cerrado · abrimos hoy a las " + fmt(rango[0]);
-      else txt.textContent = "Cerrado · abrimos mañana a las 7:30 a.m.";
+  // Estado abierto/cerrado + tarjeta de hoy
+  var estado = document.getElementById("estado");
+  if (estado) {
+    var abierto = now.min >= hoy.rango[0] && now.min < hoy.rango[1];
+    var txt = estado.querySelector(".status__text");
+    estado.classList.add(abierto ? "is-open" : "is-closed");
+    if (abierto) txt.textContent = "Abierto ahora · hasta las " + fmt(hoy.rango[1]);
+    else if (now.min < hoy.rango[0]) txt.textContent = "Cerrado · abrimos hoy a las " + fmt(hoy.rango[0]);
+    else txt.textContent = "Cerrado · abrimos mañana a las 7:30 a.m.";
+  }
+  var clave = hoy.fest ? "festivo" : String(hoy.wd);
+  document.querySelectorAll(".hcard").forEach(function (c) {
+    if (c.getAttribute("data-days").split(",").indexOf(clave) !== -1) c.classList.add("is-today");
+  });
+
+  // ---------- Formulario de cita ----------
+  var datesEl = document.getElementById("dates");
+  var timesEl = document.getElementById("times");
+  var form = document.getElementById("form");
+  var errorEl = document.getElementById("formError");
+  var dias = [], diaSel = null, horaSel = null;
+
+  function slots(info, esHoy) {
+    var out = [];
+    for (var m = info.rango[0]; m <= info.rango[1] - 30; m += 30) {
+      out.push({ min: m, off: esHoy && m <= now.min + 30 });
+    }
+    return out;
+  }
+
+  if (datesEl && timesEl) {
+    for (var i = 0; dias.length < 7 && i < 10; i++) {
+      var info = infoDia(now.y, now.m, now.d + i);
+      var lista = slots(info, i === 0);
+      if (i === 0 && !lista.some(function (s) { return !s.off; })) continue; // hoy ya no hay horas
+      info.esHoy = i === 0; info.slots = lista; dias.push(info);
     }
 
-    var clave = esFestivo ? "festivo" : String(now.dia);
-    document.querySelectorAll("#tablaHorario tr").forEach(function (tr) {
-      var d = tr.getAttribute("data-days").split(",");
-      if (d.indexOf(clave) !== -1) tr.classList.add("is-today");
+    function pintarHoras() {
+      horaSel = null;
+      timesEl.innerHTML = "";
+      diaSel.slots.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = fmt(s.min).replace(":00 m.", ":00 m."); b.disabled = s.off;
+        b.addEventListener("click", function () {
+          timesEl.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
+          b.classList.add("is-on"); horaSel = s.min;
+        });
+        timesEl.appendChild(b);
+      });
+    }
+
+    dias.forEach(function (info, idx) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (idx === 0 ? " is-on" : "");
+      b.innerHTML = (info.esHoy ? "Hoy" : DIAS[info.wd]) + " " + info.d + "<small>" + MESES[info.m] + (info.fest ? " · festivo" : "") + "</small>";
+      b.addEventListener("click", function () {
+        datesEl.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
+        b.classList.add("is-on"); diaSel = info; pintarHoras();
+      });
+      datesEl.appendChild(b);
     });
-  } catch (e) { /* navegador sin soporte de Intl: se deja el texto por defecto */ }
+    diaSel = dias[0];
+    pintarHoras();
+  }
+
+  // Tarjetas de mascota → preseleccionan la especie y bajan al formulario
+  document.querySelectorAll(".pet").forEach(function (p) {
+    p.addEventListener("click", function () {
+      var v = p.getAttribute("data-pet");
+      var r = document.querySelector('input[name="especie"][value="' + v + '"]');
+      if (r) r.checked = true;
+      document.getElementById("cita").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var nombre = f.nombre.value.trim();
+      var tel = f.telefono.value.trim();
+      var esp = form.querySelector('input[name="especie"]:checked');
+      var falta = [];
+      if (!nombre) falta.push("tu nombre");
+      if (tel.replace(/\D/g, "").length < 7) falta.push("un teléfono válido");
+      if (horaSel === null) falta.push("la hora");
+      if (!esp) falta.push("el tipo de mascota");
+      if (falta.length) { errorEl.textContent = "Por favor indica " + falta.join(", ") + "."; return; }
+      errorEl.textContent = "";
+
+      var fecha = DIAS_LARGOS[diaSel.wd] + " " + diaSel.d + " de " + MESES[diaSel.m] + (diaSel.fest ? " (festivo)" : "");
+      var msg = "Hola, quiero agendar una cita en el Centro Veterinario La Sabana.\n\n" +
+        "• Nombre: " + nombre + "\n" +
+        "• Teléfono: " + tel + "\n" +
+        "• Mascota: " + esp.value + (f.mascotaNombre.value.trim() ? " (" + f.mascotaNombre.value.trim() + ")" : "") + "\n" +
+        (f.servicio.value ? "• Servicio: " + f.servicio.value + "\n" : "") +
+        "• Fecha: " + fecha + "\n" +
+        "• Hora: " + fmt(horaSel);
+      window.open(waLink(msg), "_blank", "noopener");
+    });
+  }
 
   // ---------- Año del pie de página ----------
   var y = document.getElementById("year");
@@ -152,10 +224,8 @@
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add("is-visible"); });
