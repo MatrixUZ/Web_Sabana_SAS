@@ -1,0 +1,47 @@
+# Centro Veterinario La Sabana
+
+> Centro veterinario en Saravena, Arauca (Colombia), con más de 20 años de experiencia en el cuidado de mascotas. Ofrece consulta general, vacunación, cirugía, laboratorio especializado, ecografías, hospitalización, dermatología, profilaxis, peluquería profesional, medicamentos, pet shop y alimentos concentrados. Atiende los 7 días de la semana, pero no presta servicio 24 horas.
+
+Atiende perros, gatos y otras especies (conejos, roedores, aves y exóticos). Las citas y consultas se piden por WhatsApp; el sitio web no tiene formulario de reservas ni tienda en línea.
+
+## Contacto
+
+- Teléfono y WhatsApp: +57 302 748 9956
+- WhatsApp directo: https://wa.me/573027489956
+- Dirección: Calle 23 # 12-16, Barrio Alfonso López, Saravena, Arauca, Colombia
+- Cómo llegar (Google Maps): https://maps.app.goo.gl/uQ7mEHNb3sLfmZhf6
+- Facebook: https://www.facebook.com/Veterinarialasabanasaravena
+- Instagram: https://www.instagram.com/vet_la_sabana
+
+## Horario de atención
+
+Hora de Colombia (UTC-5).
+
+- Lunes a viernes: 7:30 a.m. a 6:00 p.m.
+- Sábados: 7:30 a.m. a 5:00 p.m.
+- Domingos: 7:30 a.m. a 2:00 p.m.
+- Festivos: 7:30 a.m. a 12:00 m.
+- No hay servicio 24 horas. Fuera de horario, el centro orienta por WhatsApp.
+
+## Servicios
+
+- Consulta general: valoración completa, diagnóstico y plan de tratamiento.
+- Vacunación: planes de vacunación y desparasitación según especie, edad y estilo de vida.
+- Cirugía: procedimientos quirúrgicos generales y esterilizaciones con anestesia y monitoreo.
+- Laboratorio especializado: hemogramas, química sanguínea, parcial de orina, coprológicos y más, procesados en el centro.
+- Ecografías: diagnóstico por imagen de órganos abdominales y control de gestaciones.
+- Hospitalización: cuidado, medicación y seguimiento durante la recuperación.
+- Dermatología: alergias, hongos, sarna, caída de pelo y problemas de piel y oídos.
+- Profilaxis: limpieza dental profesional para retirar sarro y prevenir infecciones de encías.
+- Peluquería profesional: baño, corte de raza o higiénico, limpieza de oídos y corte de uñas.
+- Medicamentos: farmacia veterinaria con los tratamientos que formula el médico.
+- Pet shop: accesorios, juguetes, camas, collares, arneses y arena.
+- Alimentos concentrados: marcas de concentrado para perros y gatos en cada etapa, incluidas dietas especiales y medicadas.
+
+## Sitio web
+
+- [Inicio](https://www.centroveterinariolasabana.com/): página única con todos los servicios, el horario y los datos de contacto.
+- [Mascotas](https://www.centroveterinariolasabana.com/#mascotas): especies que atiende el centro.
+- [Servicios](https://www.centroveterinariolasabana.com/#servicios): descripción de cada servicio.
+- [Horario](https://www.centroveterinariolasabana.com/#horario): horario de atención por día.
+- [Contacto](https://www.centroveterinariolasabana.com/#contacto): dirección, teléfono, redes sociales y mapa.
