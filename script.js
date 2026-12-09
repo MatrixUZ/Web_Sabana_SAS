@@ -2,44 +2,12 @@
 (function () {
   "use strict";
 
-  var WHATSAPP = "573027489956";
-
-  // ---------- Servicios (edita aquí nombres y descripciones) ----------
-  var SERVICIOS = [
-    ["Consulta general", "Valoración completa de tu mascota: revisión física, diagnóstico y plan de tratamiento. Es el primer paso para mantenerla sana o descubrir a tiempo cualquier problema."],
-    ["Vacunación", "Planes de vacunación y desparasitación según la especie, la edad y el estilo de vida de tu mascota, con carné al día para viajes y guarderías."],
-    ["Cirugía", "Procedimientos quirúrgicos generales y esterilizaciones con protocolos de anestesia, monitoreo y recuperación pensados para su seguridad."],
-    ["Laboratorio especializado", "Hemogramas, química sanguínea, parcial de orina, coprológicos y más, procesados en el centro para obtener resultados rápidos y confiables."],
-    ["Ecografías", "Diagnóstico por imagen no invasivo para evaluar órganos abdominales, controlar gestaciones y apoyar decisiones médicas precisas."],
-    ["Hospitalización", "Cuidado y vigilancia durante la recuperación: medicación, líquidos y seguimiento del equipo veterinario hasta que tu mascota vuelva a casa."],
-    ["Dermatología", "Tratamiento de alergias, hongos, sarna, caída de pelo y otros problemas de piel y oídos que afectan el bienestar de tu mascota."],
-    ["Profilaxis", "Limpieza dental profesional para retirar sarro, prevenir infecciones de encías y acabar con el mal aliento. La salud oral también es salud general."],
-    ["Peluquería profesional", "Baño, corte de raza o higiénico, limpieza de oídos y corte de uñas, con productos de calidad y mucha paciencia."],
-    ["Medicamentos", "Farmacia veterinaria con los tratamientos que formula tu médico, para que salgas de la consulta con todo lo que necesitas."],
-    ["Pet shop", "Accesorios, juguetes, camas, collares, arneses, arena y todo lo que tu mascota necesita en su día a día."],
-    ["Alimentos concentrados", "Las mejores marcas de concentrado para perros y gatos en cada etapa de su vida, incluidas dietas especiales y medicadas."]
-  ];
-
   function pad(n) { return String(n).padStart(2, "0"); }
-  function waLink(text) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
 
-  // Acordeón
+  // ---------- Servicios: un solo elemento abierto a la vez ----------
+  // (los servicios están escritos en index.html; esto es para navegadores sin soporte de <details name>)
   var acc = document.getElementById("acc");
   if (acc) {
-    acc.innerHTML = SERVICIOS.map(function (s, i) {
-      return (
-        '<details class="acc__item reveal" name="servicios"' + (i === 0 ? " open" : "") + ">" +
-          "<summary>" +
-            '<span class="acc__num">' + pad(i + 1) + "</span>" +
-            '<span class="acc__title">' + s[0] + "</span>" +
-            '<span class="acc__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>' +
-          "</summary>" +
-          '<div class="acc__body"><p>' + s[1] + '</p>' +
-          '<a class="pill" href="' + waLink("Hola, quiero información sobre el servicio de " + s[0].toLowerCase() + ".") + '" target="_blank" rel="noopener">Consultar</a></div>' +
-        "</details>"
-      );
-    }).join("");
-    // Solo un elemento abierto a la vez (para navegadores sin soporte de "name")
     acc.addEventListener("toggle", function (e) {
       if (!e.target.open) return;
       acc.querySelectorAll("details[open]").forEach(function (d) { if (d !== e.target) d.open = false; });
@@ -121,14 +89,14 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
-  // ---------- Animaciones al aparecer ----------
-  var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
-    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("is-visible"); });
+  // ---------- Botón flotante de WhatsApp: aparece al salir del hero ----------
+  // En el hero ya están los botones de WhatsApp y redes, y así el flotante no tapa su texto.
+  var wa = document.querySelector(".wa-float");
+  var hero = document.getElementById("inicio");
+  if (wa && hero && "IntersectionObserver" in window) {
+    wa.classList.add("is-hidden");
+    new IntersectionObserver(function (entries) {
+      wa.classList.toggle("is-hidden", entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(hero);
   }
 })();
