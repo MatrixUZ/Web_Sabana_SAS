@@ -75,8 +75,6 @@ button { font: inherit; }
 .hero__l3 { top: 375px; }
 .hero__l4 { top: calc(375px + .86em); }
 
-.hero__art { position: absolute; z-index: 2; left: 29%; bottom: 0; width: 410px; pointer-events: none; }
-.hero__photo { display: block; width: 100%; height: auto; }
 
 .bubble { position: absolute; z-index: 3; right: 0; top: 120px; width: 330px; padding: 2.4rem 2.2rem; color: var(--white); text-align: center; font-size: 1.02rem; line-height: 1.5; isolation: isolate; }
 .bubble::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--green); border-radius: 48% 52% 46% 54% / 58% 50% 50% 42%; box-shadow: -40px 10px 0 -14px var(--green), 36px -18px 0 -10px var(--green), 0 -34px 0 -16px var(--green); }
@@ -184,9 +182,8 @@ button { font: inherit; }
 .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 
 /* ---------- Movimiento: un solo momento al cargar el hero ---------- */
-.hero__title span, .hero__art, .bubble, .hero__side { animation: enter .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero__title span, .bubble, .hero__side { animation: enter .9s cubic-bezier(.2, .7, .2, 1) both; }
 .hero__l2 { animation-delay: .08s; }
-.hero__art { animation-delay: .25s; }
 .hero__l3 { animation-delay: .45s; }
 .hero__l4 { animation-delay: .53s; }
 .bubble { animation-delay: .65s; }
@@ -195,7 +192,6 @@ button { font: inherit; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .hero__art { left: 26%; width: 360px; }
   .bubble { width: 280px; padding: 2rem 1.8rem; font-size: .95rem; }
   .hcards { grid-template-columns: repeat(2, 1fr); }
 }
@@ -206,12 +202,11 @@ button { font: inherit; }
   .nav.is-open { clip-path: inset(0); visibility: visible; }
   .nav a { padding: .95rem 0; border-bottom: 1px solid var(--line); }
 
-  .hero__stage { min-height: 0; display: flex; flex-direction: column; padding-bottom: 0; }
+  .hero__stage { min-height: 0; display: flex; flex-direction: column; padding-bottom: 8rem; }
   .hero__title { order: 1; line-height: 1; }
   .hero__title span { font-size: clamp(2.4rem, 11vw, 4.4rem); }
   .hero__l1 { padding-top: 1.5rem; }
   .hero__l3, .hero__l4 { position: static; text-align: left; }
-  .hero__art { order: 5; position: relative; left: auto; bottom: auto; width: 100%; max-width: 340px; margin: 2rem auto 0; }
   .bubble { order: 3; position: relative; right: auto; top: auto; width: auto; max-width: 420px; margin: 1.5rem 0 0 auto; }
   .hero__side { order: 4; position: relative; top: auto; max-width: none; margin-top: 2.6rem; z-index: 3; }
   .hero__hill { height: 160px; }
