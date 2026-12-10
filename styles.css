@@ -229,6 +229,7 @@ button { font: inherit; }
   .hero { padding-top: 72px; }
   .hcards { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .hcard { padding: 1.1rem; }
+  .hcard.is-today .hcard__btn { display: none; }
   .hcard h3 { font-size: 1.25rem; }
   .hcard__time { font-size: 1rem; }
   .cloud-edge svg { height: 90px; }
