@@ -229,10 +229,13 @@ button { font: inherit; }
   .nav.is-open { clip-path: inset(0); visibility: visible; }
   .nav a { padding: .95rem 0; border-bottom: 1px solid var(--line); }
 
-  .hero__stage { grid-template-columns: 1fr; gap: 2.6rem; padding: 1.5rem 0 8rem; }
-  .hero__aside { justify-self: stretch; width: 100%; align-items: flex-start; }
-  .hero__claim { text-align: left; max-width: 28rem; margin-bottom: 1.6rem; }
-  .facade { width: min(520px, 96%); align-self: center; transform: rotate(2deg); }
+  /* En celular: título, foto de la fachada, párrafo con redes y texto de servicios */
+  .hero__stage { grid-template-columns: 1fr; gap: 2.2rem; padding: 1.5rem 0 8rem; }
+  .hero__main, .hero__aside { display: contents; }
+  .hero__title { order: 1; }
+  .facade { order: 2; justify-self: center; width: min(520px, 96%); transform: rotate(2deg); }
+  .hero__side { order: 3; margin-top: 0; }
+  .hero__claim { order: 4; text-align: left; max-width: 28rem; margin-bottom: 0; }
   .hero__title span { font-size: clamp(2.4rem, 11vw, 4.4rem); }
   .hero__hill { height: 160px; }
 
