@@ -89,6 +89,48 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
+  // ---------- Cookies (solo el mapa de Google Maps) ----------
+  // La decisión se guarda en este navegador con localStorage, sin cookies propias.
+  var CLAVE = "lasabana-cookies";
+  var banner = document.getElementById("cookies");
+  var mapa = document.getElementById("map");
+  function leer() { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } }
+  function guardar(v) { try { localStorage.setItem(CLAVE, v); } catch (e) { /* sin almacenamiento: se pregunta de nuevo */ } }
+  function cargarMapa() {
+    if (!mapa || mapa.querySelector("iframe")) return;
+    var f = document.createElement("iframe");
+    f.title = "Mapa: Centro Veterinario La Sabana, Saravena";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    f.src = mapa.getAttribute("data-src");
+    mapa.innerHTML = "";
+    mapa.appendChild(f);
+  }
+  function quitarMapa() {
+    if (!mapa || !mapa.querySelector("iframe")) return;
+    location.reload();
+  }
+  function mostrarAviso(ver) {
+    if (!banner) return;
+    banner.hidden = !ver;
+    document.body.classList.toggle("has-cookies", ver);
+  }
+  function decidir(v) {
+    guardar(v);
+    mostrarAviso(false);
+    if (v === "accept") cargarMapa(); else quitarMapa();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-consent]");
+    if (!b) return;
+    var accion = b.getAttribute("data-consent");
+    if (accion === "open") mostrarAviso(true);
+    else decidir(accion);
+  });
+  var decision = leer();
+  if (decision === "accept") cargarMapa();
+  else if (decision !== "reject") mostrarAviso(true);
+
   // ---------- Botón flotante de WhatsApp: aparece al salir del hero ----------
   // En el hero ya están los botones de WhatsApp y redes, y así el flotante no tapa su texto.
   var wa = document.querySelector(".wa-float");

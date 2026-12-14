@@ -169,10 +169,39 @@ button { font: inherit; }
 .map { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); min-height: 420px; background: var(--leaf); }
 .map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
 
+.map { position: relative; }
+.map__consent { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.2rem; padding: 2rem; text-align: center; color: var(--ink); }
+.map__consent p { max-width: 24rem; }
+.map__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+
+/* ---------- Aviso de cookies ---------- */
+.cookies { position: fixed; z-index: 70; left: 22px; bottom: 22px; width: min(420px, calc(100% - 44px)); padding: 1.4rem 1.5rem; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 20px 40px -20px rgba(31, 51, 38, .45); font-size: .92rem; }
+.cookies[hidden] { display: none; }
+.cookies__title { font-family: var(--head); font-weight: 700; font-size: 1.05rem; color: var(--green); margin-bottom: .4rem; }
+.cookies a { color: var(--green); font-weight: 700; }
+.cookies__btns { display: flex; gap: .6rem; margin-top: 1rem; }
+.cookies__btns .pill { padding: .65rem 1.3rem; font-size: .9rem; }
+.has-cookies .wa-float { opacity: 0; visibility: hidden; }
+
+/* ---------- Página de política de cookies ---------- */
+.legal { max-width: 760px; padding: 9rem 0 5rem; }
+.legal .display { margin-bottom: .6rem; }
+.legal__date { color: var(--muted); margin-bottom: 2.4rem; }
+.legal h2 { font-family: var(--head); font-weight: 700; font-size: 1.35rem; color: var(--green); margin: 2.2rem 0 .7rem; }
+.legal p, .legal li { line-height: 1.7; margin-bottom: .8rem; }
+.legal ul { padding-left: 1.2rem; }
+.legal a, .legal__inline { color: var(--green); font-weight: 700; }
+.legal__inline { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.legal code { background: var(--leaf); padding: .1rem .4rem; border-radius: 6px; font-size: .9em; }
+.legal__back { padding: .6rem 1.1rem; font-size: .9rem; }
+
 /* ---------- Footer ---------- */
 .footer { background: var(--green); color: rgba(255, 255, 255, .85); padding: 2.6rem 0; font-size: .88rem; }
 .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .footer__logo { width: 200px; height: auto; }
+.footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; }
+.footer__links a, .footer__btn { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; }
+.footer__links a:hover, .footer__btn:hover { color: var(--white); }
 
 /* ---------- WhatsApp flotante ---------- */
 .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #13803f; color: #fff; box-shadow: 0 10px 24px -10px rgba(19, 128, 63, .7); transition: transform .2s, opacity .25s, visibility .25s; }
@@ -229,6 +258,8 @@ button { font: inherit; }
   .hcard__time { font-size: 1rem; }
   .cloud-edge svg { height: 90px; }
   .footer__inner { justify-content: center; text-align: center; }
+  .footer__links { justify-content: center; }
+  .cookies { left: 12px; bottom: 12px; width: calc(100% - 24px); padding: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
