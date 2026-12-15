@@ -1,0 +1,6 @@
+# Centro Veterinario La Sabana
+# Todos los buscadores pueden revisar toda la web.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.centroveterinariolasabana.com/sitemap.xml

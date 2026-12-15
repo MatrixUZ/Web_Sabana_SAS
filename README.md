@@ -18,6 +18,12 @@ Sitio estático (HTML, CSS y JavaScript, sin dependencias) listo para desplegar 
 - **Festivos:** agrega las fechas de cada año nuevo en `FESTIVOS` (`script.js`).
 - **Fotos:** guárdalas en `assets/img/` y referencia la ruta en `index.html`.
 
+## Buscadores
+
+- `robots.txt` — permite revisar toda la web e indica dónde está el mapa del sitio.
+- `sitemap.xml` — lista de páginas para Google. Actualiza `<lastmod>` cuando cambies contenido importante.
+- `llms.txt` — resumen del centro para asistentes de IA.
+
 ## Despliegue
 
 Cada cambio que se sube a la rama `main` se publica automáticamente en Vercel.
